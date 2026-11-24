@@ -13,24 +13,46 @@ def security_input(user_input):
         return True
     return False
 
+def security_rows_and_cols(number):
+    """Проверка безопасности ввода размеров массива."""
+    if number.isdigit():
+        if int(number) > 0:
+            return True
+        else:
+            print("Number of rows and columns must be positive integers.")
+            return False
+    else: 
+        print("Number of rows and columns must be positive integers.")
+        return False
 
-#def duplicate_check(first_list, second_list):
-#    """Проверка на дубликаты в двух списках."""
+
+def input_rows_and_cols():
+    """Инициализация размеров массива пользователем."""
+    
+    while True:
+        print("Enter the number of rows:")
+        rows = input()
+        if security_rows_and_cols(number=rows):
+            break
+    
+    while True:
+        print("Enter the number of columns:")
+        cols = input()
+        if security_rows_and_cols(number=cols):
+            break
+
+    return int(rows), int(cols)
+
 
 def input_array():
     """Инициализация массива пользователем."""
-    
-    
-    print("Enter the number of rows:")
-    rows = int(input())
-    print("Enter the number of columns:")
-    cols = int(input())
+    rows, cols = input_rows_and_cols()
 
-    user_array = np.zeros((rows, cols), dtype=int)
+    user_array = np.zeros((int(rows), int(cols)), dtype=int)
     print("Enter the elements of the array:")
-    for i in range(rows):
+    for i in range(int(rows)):
         j = 0
-        while (j < cols):
+        while (j < int(cols)):
             print(f"Element at position ({i}, {j}): ")
             user_input = input()
             if security_input(user_input):
@@ -43,13 +65,27 @@ def input_array():
     print(user_array)
     return user_array
 
-def random_arrays(number_of_elements):
+def random_arrays():
     """Генерация двух случайных массивов."""
+    rows, cols = input_rows_and_cols()
     
+    first_array = np.random.randint(0, 100, size=(rows, cols))
+    print("First array:")
+    print(first_array)
+    
+    second_array = np.random.randint(0, 100, size=(rows, cols))
+    print("Second array:")
+    print(second_array) 
 
     print("Your arrays have been generated.")
 
     return first_array, second_array
+
+#def duplicate_check(first_array, second_array):
+    
+    
+
+
 
 def main():
     """Основное меню программы."""
@@ -72,9 +108,7 @@ def main():
                 print("Input the second array:")
                 second_array = input_array()
             case "2":
-                print("Enter the number of elements in the arrays:")
-                number_of_elements = int(input())
-                first_array, second_array = random_arrays(number_of_elements)
+                first_array, second_array = random_arrays()
             case "3":
                 duplicate_check(first_array, second_array)
             case "0":
