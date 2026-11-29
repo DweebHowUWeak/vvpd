@@ -1,6 +1,7 @@
 import sys
 import random
 import re
+import logging
 
 
 # Программа для вывода уникальных элементов двух массивов
@@ -24,7 +25,7 @@ def setup_logging():
     console_handler.setFormatter(console_format)
 
     file_handler = logging.FileHandler(
-        "program.log",
+        "1.21/program.log",
         encoding="utf-8"
     )
     file_handler.setLevel(logging.DEBUG)

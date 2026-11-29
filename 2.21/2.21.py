@@ -1,5 +1,6 @@
 
 import sys
+import logging
 import numpy as np
 
 
@@ -26,7 +27,7 @@ def setup_logging():
     console_handler.setFormatter(console_format)
 
     file_handler = logging.FileHandler(
-        "program.log",
+        "2.21/program.log",
         encoding="utf-8"
     )
     file_handler.setLevel(logging.DEBUG)
