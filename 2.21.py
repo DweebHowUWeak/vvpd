@@ -6,6 +6,38 @@ import numpy as np
 # Программа для вывода повторяющихся элементов первого массива,
 # отсутствующих во втором массиве.
 
+def setup_logging():
+    """Настройка системы логирования."""
+    logger = logging.getLogger(__name__)
+    logger.setLevel(logging.DEBUG)
+
+    console_format = logging.Formatter(
+        "%(levelname)s: %(message)s"
+    )
+
+    file_format = logging.Formatter(
+        "%(asctime)s | %(levelname)-8s | "
+        "%(funcName)s:%(lineno)d | %(message)s",
+        datefmt="%d-%m-%Y %H:%M:%S"
+    )
+
+    console_handler = logging.StreamHandler()
+    console_handler.setLevel(logging.INFO)
+    console_handler.setFormatter(console_format)
+
+    file_handler = logging.FileHandler(
+        "program.log",
+        encoding="utf-8"
+    )
+    file_handler.setLevel(logging.DEBUG)
+    file_handler.setFormatter(file_format)
+
+    logger.addHandler(console_handler)
+    logger.addHandler(file_handler)
+
+    logger.propagate = False
+
+    return logger
 
 def security_input(user_input):
     """Проверка безопасности ввода пользователя."""
@@ -29,6 +61,9 @@ def input_rows_and_cols():
 
         if security_rows_and_cols(number=rows):
             break
+        else:
+            logger.warning("Wrong rows value")
+            continue
 
     while True:
         print("Enter the number of columns:")
@@ -36,6 +71,9 @@ def input_rows_and_cols():
 
         if security_rows_and_cols(number=cols):
             break
+        else:
+            logger.warning("Wrong columns value")
+            continue
 
     return int(rows), int(cols)
 
@@ -43,6 +81,11 @@ def input_rows_and_cols():
 def input_array():
     """Инициализация массива пользователем."""
     rows, cols = input_rows_and_cols()
+    logger.info(
+        "Start initialization array: %s x %s",
+        rows,
+        cols
+        )
 
     user_array = np.zeros((rows, cols), dtype=int)
 
@@ -59,9 +102,10 @@ def input_array():
                 user_array[i][j] = int(user_input)
                 j += 1
             else:
+                logger.warning("Wrong array element value")
                 print("Invalid input. Please enter a numeric value.")
 
-    print("Your array has been created:")
+    logger.info("Array successfully initialized")
     print(user_array)
 
     return user_array
@@ -70,6 +114,11 @@ def input_array():
 def random_arrays():
     """Генерация двух случайных массивов."""
     rows, cols = input_rows_and_cols()
+    logger.info(
+        "Starting array initialization: %s x %s",
+        rows,
+        cols
+    )
 
     first_array = np.random.randint(0, 100, size=(rows, cols))
     print("First array:")
@@ -79,7 +128,7 @@ def random_arrays():
     print("Second array:")
     print(second_array)
 
-    print("Your arrays have been generated.")
+    logger.info("Arrays successfully generated")
 
     return first_array, second_array
 
@@ -87,7 +136,7 @@ def random_arrays():
 def duplicate_check(first_array, second_array):
     """Поиск повторяющихся элементов первого массива,
     отсутствующих во втором массиве."""
-
+    logger.info("Start find duplicates")
     duplicates, repeat_number = np.unique(
         first_array,
         return_counts=True
@@ -96,6 +145,10 @@ def duplicate_check(first_array, second_array):
     duplicates = duplicates[repeat_number > 1]
     result = np.setdiff1d(duplicates, second_array)
 
+    logger.info(
+        "Unique duplicates search complete: %s",
+        len(result)
+    )
     print(
         "Duplicates in the first array "
         "that are not in the second array:"
@@ -107,6 +160,7 @@ def duplicate_check(first_array, second_array):
 
 def main():
     """Основное меню программы."""
+    logger.info("Programm started")
     first_array = np.zeros((0, 0), dtype=int)
     second_array = np.zeros((0, 0), dtype=int)
 
@@ -136,12 +190,15 @@ def main():
                 duplicate_check(first_array, second_array)
 
             case "0":
+                logger.info("Program end")
                 print("Goodbye!")
                 sys.exit()
 
             case _:
+                logger.warning("Wrong vmenu item value")
                 print("Invalid option. Please try again.")
 
 
 if __name__ == "__main__":
+    logger = setup_logging()
     main()
